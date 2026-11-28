@@ -5139,6 +5139,12 @@
    -0.0265
   ]
  ],
+ "4b0c04f78a037a33fd7e7fe4": {
+  "content": "{\"visual_type\": \"slide\", \"description\": \"Color bar test pattern (TV test card) with vertical color stripes (red, green, yellow, blue, magenta, cyan) and a diagonal gradient across the bottom. Top-left corner displays timestamp '00:03:05.100' and number '1851'.\", \"ocr_text\": \"00:03:05.100 1851\"}",
+  "input_tokens": 1228,
+  "output_tokens": 1040,
+  "done_reason": "stop"
+ },
  "59873a4bdbe2d48122c52b4c": {
   "content": "{\n  \"topics\": [\n    {\n      \"cluster\": 1,\n      \"name\": \"3D Internet and Metaverse Development\",\n      \"description\": \"The talk discusses the concept of a 3D internet and the Metaverse, highlighting their potential as interconnected digital spaces.\"\n    },\n    {\n      \"cluster\": 2,\n      \"name\": \"Environmental and Ecological Challenges\",\n      \"description\": \"The speaker addresses the issue of biodiversity collapse, emphasizing its significance as a critical environmental concern.\"\n    },\n    {\n      \"cluster\": 3,\n      \"name\": \"Neural Interface Technology\",\n      \"description\": \"The discussion includes the topic of neural links, referring to advancements in technology that connect human brains with digital systems.\"\n    }\n  ]\n}",
   "input_tokens": 207,
@@ -15415,12 +15421,6 @@
    -0.0079
   ]
  ],
- "c29178502faf8d3df510fa2e": {
-  "content": "{\"visual_type\": \"slide\", \"description\": \"Color bar test pattern (TV test card) with vertical color stripes (red, green, yellow, blue, magenta, cyan) and a diagonal gradient across the bottom. Top-left corner displays timestamp '00:03:05.100' and number '1851'.\", \"ocr_text\": \"00:03:05.100 1851\"}",
-  "input_tokens": 1228,
-  "output_tokens": 1040,
-  "done_reason": "stop"
- },
  "d07c19ffaf6e185f0c962084": {
   "content": "{\n  \"executive_summary\": \"The speaker reflects on personal and global challenges during the pandemic and beyond, while envisioning a 3D internet as the next evolution of the web. They argue that Blender, as an open-source project, represents a small-scale alternative to corporate-driven internet development, emphasizing the importance of trusting open-source initiatives for internet governance. The talk concludes with a call to action for embracing open-source solutions in shaping the future of the internet.\",\n  \"points\": [\n    {\n      \"text\": \"The speaker discusses the ongoing global challenges, including the pandemic, geopolitical conflicts, and climate change, while envisioning a 3D internet as the next evolution of the internet.\",\n      \"evidence\": [\n        1\n      ],\n      \"grounding\": \"stated\"\n    },\n    {\n      \"text\": \"Blender is positioned as a small-scale project that does not align with corporate-dominated internet development efforts.\",\n      \"evidence\": [\n        6\n      ],\n      \"grounding\": \"stated\"\n    },\n    {\n      \"text\": \"The speaker highlights the potential of open-source projects like Blender to contribute to the evolution of the internet.\",\n      \"evidence\": [\n        5\n      ],\n      \"grounding\": \"stated\"\n    },\n    {\n      \"text\": \"The speaker contrasts the dystopian visions of the internet with the potential of a 3D internet, suggesting that open-source initiatives can offer a more hopeful path.\",\n      \"evidence\": [\n        4\n      ],\n      \"grounding\": \"stated\"\n    },\n    {\n      \"text\": \"The speaker recommends trusting open-source projects for internet governance, emphasizing their role in shaping a more equitable digital future.\",\n      \"evidence\": [\n        7\n      ],\n      \"grounding\": \"stated\"\n    }\n  ]\n}",
   "input_tokens": 442,

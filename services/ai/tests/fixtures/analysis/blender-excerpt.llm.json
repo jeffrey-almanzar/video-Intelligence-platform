@@ -17469,6 +17469,12 @@
    -0.0376
   ]
  ],
+ "bdf463e06d0ca80f942a0c13": {
+  "content": "{\"visual_type\": \"slide\", \"description\": \"A standard color test pattern with vertical color bars (red, green, yellow, blue, pink, cyan), a diagonal gradient line, checkerboard patterns, and a timestamp display in the top-left corner.\", \"ocr_text\": \"00:00:02.000\\n50\"}",
+  "input_tokens": 1175,
+  "output_tokens": 914,
+  "done_reason": "stop"
+ },
  "d9cf5cf38e19db84e07a6cf5": [
   [
    -0.0227,
@@ -69801,12 +69807,6 @@
   "content": "{\n  \"chapters\": [\n    {\n      \"chapter\": 1,\n      \"title\": \"Blender's 20th Anniversary and Personal Health Update\",\n      \"description\": \"The speaker begins by celebrating Blender's 20th anniversary as open source and shares personal news about their recovery from a health crisis during the pandemic.\"\n    },\n    {\n      \"chapter\": 2,\n      \"title\": \"Reflections on a Health Crisis and Global Challenges\",\n      \"description\": \"The speaker reflects on their health struggles from three years prior, contrasting their personal experience with global challenges like the pandemic, geopolitical conflicts, and climate change.\"\n    },\n    {\n      \"chapter\": 3,\n      \"title\": \"The Metaverse and Corporate Influence on the Internet's Future\",\n      \"description\": \"The speaker discusses the Metaverse and the role of large corporations in shaping the next internet, questioning who should lead its development.\"\n    }\n  ]\n}",
   "input_tokens": 605,
   "output_tokens": 194,
-  "done_reason": "stop"
- },
- "fc233d4493344816370ff21b": {
-  "content": "{\"visual_type\": \"slide\", \"description\": \"A standard color test pattern with vertical color bars (red, green, yellow, blue, pink, cyan), a diagonal gradient line, checkerboard patterns, and a timestamp display in the top-left corner.\", \"ocr_text\": \"00:00:02.000\\n50\"}",
-  "input_tokens": 1175,
-  "output_tokens": 914,
   "done_reason": "stop"
  }
 }
