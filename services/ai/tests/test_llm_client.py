@@ -1,6 +1,7 @@
 """LLM client guarantees: schema validation, semantic validators with repair turns, the
 content-addressed cache, truncation handling and call logging (no inference server needed)."""
 
+import dataclasses
 from pathlib import Path
 
 import pytest
@@ -118,3 +119,15 @@ async def test_replay_backend_records_then_replays(tmp_path: Path) -> None:
     assert first.value == second.value
     with pytest.raises(MissingRecording, match="Re-record"):
         await LLM(replay).structured(req("changed prompt"))
+
+
+async def test_replay_matches_images_by_count_not_bytes(tmp_path: Path) -> None:
+    """The same frame encodes to different JPEG bytes on macOS and Linux CI; replays still match."""
+    fixture = tmp_path / "rec.json"
+    recorder = ReplayBackend(fixture, record_with=ScriptedBackend([ok({"ids": [4]})]))
+    await LLM(recorder).structured(dataclasses.replace(req(), images=("bWFjb3M=",)))
+    replay = ReplayBackend(fixture)
+    linux = await LLM(replay).structured(dataclasses.replace(req(), images=("bGludXg=",)))
+    assert linux.value.ids == [4]
+    with pytest.raises(MissingRecording):  # a different number of images is a different request
+        await LLM(replay).structured(dataclasses.replace(req(), images=("YQ==", "Yg==")))

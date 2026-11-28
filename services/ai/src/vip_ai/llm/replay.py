@@ -20,6 +20,13 @@ class MissingRecording(Exception):
     pass
 
 
+def _portable(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Messages as keyed: attached images count, their bytes don't. FFmpeg's JPEG output differs
+    between macOS and the Linux CI runners, while the prompt already pins which frame is meant
+    (its timestamp and the speech around it)."""
+    return [{**m, "images": len(m["images"])} if m.get("images") else m for m in messages]
+
+
 def _key(kind: str, payload: Any) -> str:
     return hashlib.sha256(
         json.dumps([kind, payload], sort_keys=True, ensure_ascii=False).encode()
@@ -61,13 +68,13 @@ class ReplayBackend:
         self,
         *,
         model: str,
-        messages: list[dict[str, str]],
+        messages: list[dict[str, Any]],
         schema: dict[str, Any],
         options: dict[str, Any],
         think: bool,
         keep_alive: str | int,
     ) -> ChatResponse:
-        key = _key("chat", [model, messages, schema, options, think])
+        key = _key("chat", [model, _portable(messages), schema, options, think])
         self.used.add(key)
         if key not in self.data:
             if self.record_with is None:
@@ -93,13 +100,13 @@ class ReplayBackend:
         self,
         *,
         model: str,
-        messages: list[dict[str, str]],
+        messages: list[dict[str, Any]],
         options: dict[str, Any],
         think: bool,
         keep_alive: str | int,
     ) -> AsyncIterator[StreamChunk]:
         """Replays a recorded answer in small pieces, so streaming consumers see real streaming."""
-        key = _key("stream", [model, messages, options, think])
+        key = _key("stream", [model, _portable(messages), options, think])
         self.used.add(key)
         if key not in self.data:
             if self.record_with is None:
