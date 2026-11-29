@@ -6,6 +6,8 @@ An AI-powered platform that turns long-form video (podcasts, lectures, conferenc
 
 The project is also a deliberate engineering exercise. It is meant to show **strong backend engineering** (a modular monolith, asynchronous event-driven processing, idempotent jobs, clean module boundaries) and **practical AI engineering** (hierarchical summarization, structured outputs, grounded RAG, evaluation, and running local inference on modest hardware).
 
+https://github.com/user-attachments/assets/e4ef1ce6-b327-42bb-b43d-d8b33bbbe9fb
+
 ---
 
 ## Status
