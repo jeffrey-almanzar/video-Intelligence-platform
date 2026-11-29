@@ -2,41 +2,17 @@
 
 > Turn hours of video into actionable knowledge.
 
-An AI-powered platform that turns long-form video (podcasts, lectures, conference talks, webinars, tutorials) into a structured, interactive **intelligence report**. The report has an executive summary, key takeaways, chapters, highlights and topics, and a timestamp-grounded "Ask AI" chat.
+An AI-powered platform that turns long-form video (podcasts, lectures, conference talks, webinars, tutorials) into a structured, interactive **intelligence report**. The report has an executive summary, key takeaways, chapters, highlights and topics, and an "Ask AI" chat whose answers cite the exact moments they come from.
 
-The project is also a deliberate engineering exercise. It is meant to show **strong backend engineering** (a modular monolith, asynchronous event-driven processing, idempotent jobs, clean module boundaries) and **practical AI engineering** (hierarchical summarization, structured outputs, grounded RAG, evaluation, and running local inference on modest hardware).
+I built it to grow as a backend and AI engineer. I wanted a problem big enough to need real **backend engineering** (a modular monolith, asynchronous event-driven processing, idempotent jobs, clean module boundaries) and real **AI engineering** (hierarchical summarization, structured outputs, grounded RAG, evaluation), all running on local models on a 16 GB laptop.
 
 https://github.com/user-attachments/assets/e4ef1ce6-b327-42bb-b43d-d8b33bbbe9fb
 
----
+**A few measured results** (M1 Pro, 16 GB; details in [BENCHMARKS.md](docs/BENCHMARKS.md)):
 
-## Status
-
-| Phase | Scope                                                                       | Status                 |
-| ----- | --------------------------------------------------------------------------- | ---------------------- |
-| 0     | Architecture & documentation                                                | ✅ Approved 2026-11-21 |
-| 1     | Foundation (repo, Docker Compose, NestJS, FastAPI, health checks, spikes)   | ✅ Done                |
-| 2     | Video ingestion (multipart upload, staged pipeline, progress over SSE)      | ✅ Done                |
-| 3     | Transcription (VAD, windowed MLX Whisper, WER baselines)                    | ✅ Done                |
-| 4     | AI intelligence (map-reduce analysis graph, cited reports, eval harness)    | ✅ Done                |
-| 5     | Frontend (auth, upload, live processing, report dashboard, baseline Ask AI) | ✅ Done                |
-| 6     | Advanced AI (hybrid RAG, grounded Q&A graph, selective vision, QA evals)    | ✅ Done                |
-| 7     | Production readiness                                                        | ⏳ Not started         |
-
-Phase 1 delivered the running skeleton: infrastructure, API and AI service health checks, CI, and two spikes that validated the cross-language queue and local inference ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)). Phases 2–5 built the product end to end: sign up at http://localhost:4000 (`make web`), drop in a video, watch it process live, then explore its report on a single time axis (summary, takeaways, chapters, highlights, topics and a searchable transcript, every item linked to the moment it comes from) and ask questions whose answers cite playable timestamps. Phase 6 made those answers better and more honest: hybrid retrieval (meaning plus keywords) over transcript chunks and on-screen text read by a vision model, a verify step, and a label on each answer saying whether it is stated in the video or includes interpretation (82% correct on the golden QA set vs 64% before). Scripts can use the same API (`make upload FILE=...`). See [docs/ROADMAP.md](docs/ROADMAP.md).
-
----
-
-## What a user gets
-
-For every processed video:
-
-- **Executive summary**: the central message, main arguments and conclusions.
-- **Key takeaways**: 5–15 insights, each with a title, a description, why it matters, and a timestamp.
-- **Intelligent chapters**: a title, description, and start/end time for each.
-- **Highlights**: explanations, surprising insights, recommendations, demos, and Q&A moments, each timestamped.
-- **Topics & concepts**: browsable subjects with the timestamps where they are discussed.
-- **Ask AI**: answers grounded in the transcript, with timestamp citations, that separate _stated in the video_ from _AI interpretation_.
+- A 60-minute video is transcribed in about 4 minutes, with a 1.8% word error rate.
+- Ask AI answers 82% of answerable questions correctly on a 52-question test set (up from 64% before hybrid retrieval), and declines every question the video doesn't cover.
+- Each answer is labeled "Stated in the video" or "Includes AI interpretation", so you know how far to trust it.
 
 ---
 
@@ -99,13 +75,13 @@ Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Media      | FFmpeg / ffprobe, PySceneDetect                                    |
 | Data       | PostgreSQL 16 + pgvector, Redis 7, S3 (SeaweedFS locally)          |
 | Queue      | BullMQ (Node producer, Python consumer)                            |
-| Ops        | Docker, GitHub Actions, OpenTelemetry, Grafana, AWS ECS            |
+| Ops        | Docker, GitHub Actions, OpenTelemetry, Grafana                     |
 
 The reasoning behind each choice: [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md).
 
 ---
 
-## Planned repository layout
+## Repository layout
 
 ```
 video-intelligence-platform/
@@ -117,8 +93,7 @@ video-intelligence-platform/
 ├── packages/
 │   └── contracts/           # JSON Schemas for queue payloads/events → generated TS + Pydantic types
 ├── infra/
-│   ├── compose/             # docker-compose.yml + profiles
-│   └── aws/                 # IaC (Phase 7)
+│   └── compose/             # docker-compose.yml + profiles
 ├── evals/                   # Golden datasets + evaluation harness
 ├── docs/
 └── .github/workflows/
@@ -126,35 +101,19 @@ video-intelligence-platform/
 
 ---
 
-## Local development
-
-Full guide, ports and troubleshooting: [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
+## Running it locally
 
 **Prerequisites** (Apple Silicon Mac, 16 GB+ RAM): Docker Desktop, Node.js 24+ with pnpm 10, [uv](https://docs.astral.sh/uv/), FFmpeg, and [Ollama](https://ollama.com) installed natively (not in Docker).
 
 ```bash
 make setup       # pnpm install + uv sync, creates .env from .env.example
-```
-
-```bash
 make models      # pulls the Qwen3 models into Ollama (~11.6 GB)
-```
-
-```bash
 make up          # Postgres, Redis, SeaweedFS (S3), migrations, NestJS API (Docker)
-```
-
-```bash
 make ai          # Python ai-api + ai-worker, native on the host (Metal access)
+make web         # web app on http://localhost:4000
 ```
 
-```bash
-make web         # Next.js placeholder on http://localhost:4000
-```
-
-```bash
-make check       # lint + typecheck + unit tests (what CI runs)
-```
+Then sign up at http://localhost:4000 and drop in a video. Run `make check` for lint, type checks and unit tests (what CI runs), and `make help` for every command. Ports and troubleshooting: [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
 
 ---
 
@@ -164,8 +123,11 @@ make check       # lint + typecheck + unit tests (what CI runs)
 | ----------------------------------------------------- | ------------------------------------------------------------------------------ |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md)               | System design, service responsibilities, pipeline, AI design, failure handling |
 | [TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md) | Architecture Decision Records (ADRs) with trade-offs                           |
-| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)         | Initial schema, indexes, ownership rules                                       |
+| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)         | Schema, indexes, ownership rules                                               |
+| [BENCHMARKS.md](docs/BENCHMARKS.md)                   | Measured speed and quality numbers, with how to reproduce them                 |
+| [LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md)     | Setup, ports and troubleshooting                                               |
 | [ROADMAP.md](docs/ROADMAP.md)                         | Phased plan with exit criteria and risks                                       |
+| [Phase notes](docs/phases/)                           | What each phase built, its exit criteria, and follow-ups                        |
 
 ---
 
@@ -176,5 +138,5 @@ make check       # lint + typecheck + unit tests (what CI runs)
 3. Every pipeline stage is idempotent, retryable and observable.
 4. Deterministic processing first. LLMs only where they add real value.
 5. Every AI claim traces back to transcript segments, and so to timestamps.
-6. Tests ship with features. No performance claims without measurements (measured numbers go in `docs/BENCHMARKS.md`).
+6. Tests ship with features. No performance claims without measurements (measured numbers go in [BENCHMARKS.md](docs/BENCHMARKS.md)).
 7. Secrets come only from the environment. Nothing is hardcoded.
